@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import type { APIRequestContext, FrameLocator, Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { PLUGIN_PAGE } from './env';
@@ -55,7 +56,11 @@ export class BlockFixtures {
     const response = await this.request.post(this.url('media'), {
       headers: this.headers,
       multipart: {
-        file: { name: 'tiny.png', mimeType: 'image/png', buffer: TINY_PNG },
+        file: {
+          name: `tiny-${randomBytes(6).toString('hex')}.png`, // unique: parallel same-name uploads can overwrite each other
+          mimeType: 'image/png',
+          buffer: TINY_PNG,
+        },
         title,
       },
     });

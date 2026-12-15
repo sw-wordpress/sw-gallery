@@ -50,14 +50,6 @@ async function visitor(browser: Browser): Promise<BrowserContext> {
   return browser.newContext({ storageState: { cookies: [], origins: [] } });
 }
 
-async function setItemsPerPage(value: number): Promise<void> {
-  const response = await site.request.patch(site.restRoot + 'settings', {
-    headers: { 'X-WP-Nonce': site.nonce },
-    data: { itemsPerPage: value },
-  });
-  expect(response.status(), await response.text()).toBe(200);
-}
-
 test.describe.configure({ mode: 'serial' });
 
 test.beforeAll(async ({ browser }) => {
@@ -102,7 +94,6 @@ test.afterAll(async () => {
       headers: { 'X-WP-Nonce': site.nonce },
     });
   }
-  await setItemsPerPage(24);
   await site.fixtures.purge(prefix);
   await site.fixtures.purgeMedia(prefix);
   await adminContext.close();
@@ -236,13 +227,18 @@ test('the administrator sees the draft diagnostic and an "Edit gallery" entry in
 test('link pagination works without JavaScript: other galleries stay independent and the query is preserved', async ({
   browser,
 }) => {
-  await setItemsPerPage(2);
+  // The shortcode attribute sets the page size for this embed only; the site-wide setting stays untouched because
+  // parallel workers render galleries with it (a temporary global value of 2 showed other specs two images only).
+  const pagedUrl = await createPost(
+    'paged shortcode',
+    `[sw_gallery id="${publishedId}" per_page="2"]`,
+  );
   const context = await browser.newContext({
     storageState: { cookies: [], origins: [] },
     javaScriptEnabled: false,
   });
   const page = await context.newPage();
-  await page.goto(shortcodeUrl);
+  await page.goto(pagedUrl);
 
   const nav = page.getByRole('navigation', { name: /pages|seiten/i });
   await expect(nav).toBeVisible();
@@ -260,10 +256,7 @@ test('link pagination works without JavaScript: other galleries stay independent
   ).toHaveText('2');
 
   // A page past the end falls back to the last page instead of an empty gallery.
-  await page.goto(
-    `${shortcodeUrl}${shortcodeUrl.includes('?') ? '&' : '?'}swg_page_${publishedId}=999`,
-  );
+  await page.goto(`${pagedUrl}${pagedUrl.includes('?') ? '&' : '?'}swg_page_${publishedId}=999`);
   await expect(page.locator('.swg-gallery a.swg-link')).toHaveCount(1);
   await context.close();
-  await setItemsPerPage(24);
 });
