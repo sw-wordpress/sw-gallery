@@ -176,7 +176,7 @@ describe('srcdoc document', () => {
     expect(randomToken()).not.toBe(randomToken());
     vi.stubGlobal('crypto', undefined);
     try {
-      expect(randomToken(4)).toMatch(/^[0-9a-f]{8}$/);
+      expect(() => randomToken(4)).toThrow('Secure random number generator unavailable');
     } finally {
       vi.unstubAllGlobals();
     }

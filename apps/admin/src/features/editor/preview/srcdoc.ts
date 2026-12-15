@@ -76,9 +76,7 @@ export function randomToken(bytes = 16): string {
   }
 
   const data = new Uint8Array(bytes);
-  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
-    crypto.getRandomValues(data);
-  }
+  crypto.getRandomValues(data);
   return Array.from(data, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 

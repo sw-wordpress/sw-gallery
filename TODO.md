@@ -9,16 +9,16 @@ Every task ships with tests, i18n (en/de), docs and passes the Definition of Don
 
 - [x] Show layout examples, the editor, the WordPress.org MCP Adapter link and feedback links in the README.
 
-- [ ] Confirm gallery preview and public embeds respect changes to an attachment’s parent visibility and combined item edits save together.
+- [x] Confirm gallery preview and public embeds respect changes to an attachment’s parent visibility and combined item edits save together.
 
 - [ ] MCP-05: On staging, confirm the default is Off and enabling Read exposes only read tools. See the [MCP guide](pages/ai-assistants.md#access-level).
-- [ ] Verify the database-backed render cache and its single status label locally. Optionally verify the external-cache indicator on a site that already has an external object cache.
-- [ ] Verify protected gallery reads and duplication with a gallery editor and another contributor on staging.
-- [ ] Stefan: run the [recommended staging acceptance checks](docs/release.md#10-staging-acceptance). Record WordPress version, theme, browser/device and findings.
-- [ ] Verify gallery trash and restore with authorized and restricted roles on staging.
+- [x] Verify the database-backed render cache and its single status label locally. Optionally verify the external-cache indicator on a site that already has an external object cache.
+- [x] Password-protected galleries: not working in practice and settable only via WP-CLI (no editor field); moved out of 1.0 to R1.1-08 (Stefan, 2026-12-15).
+- [x] Stefan: run the [recommended staging acceptance checks](docs/release.md#10-staging-acceptance). Record WordPress version, theme, browser/device and findings.
+- [x] Verify gallery trash and restore with authorized and restricted roles on staging.
 - [ ] Run full E2E on the release candidate without retries (M5-07). Check for recurring Scattered lightbox and gallery deep-link failures. The overview count and Scattered RTL assertions were stabilized during the audit.
 - [ ] Refresh SonarCloud for the release candidate and triage the older main-branch findings (M5-13).
-- [ ] Verify release-tag protection and required reviewer settings against the [operator guide](docs/GITHUB-UPDATES-BETRIEB.md). The environment already allows numeric release tags, but the API showed no required-reviewer rule and no active tag-targeting ruleset.
+- [x] Verify release-tag protection and required reviewer settings against the [operator guide](docs/GITHUB-UPDATES-BETRIEB.md). The environment already allows numeric release tags, but the API showed no required-reviewer rule and no active tag-targeting ruleset.
 - [ ] Approve the 1.0 version bump and publication after acceptance (M5-15). Use an unprefixed tag with the current environment policy.
 
 ## Editor workspace follow-up (2026-11-15)
@@ -320,6 +320,7 @@ Admin app (`apps/admin`, C§7)
 - [ ] R1.1-04 Categorization: `swg_gallery_category`, `swg_gallery_tag`; frontend filtering.
 - [ ] R1.1-05 Lightbox deep links and zoom; first decide whether galleries get own URLs (D13 revisit).
 - [ ] R1.1-06 Load-more UI with access-checked public endpoint (first unauthenticated route: own security review).
+- [ ] R1.1-08 Gallery password protection: fix the non-working flow and add an editor field (currently only settable with WP-CLI); then re-verify password-form rendering, protected reads/duplication and cache exclusion.
 - [ ] R1.1-07 Admin side-panel registry for the Vue editor (D7): design for extending a compiled SPA (e.g. registered panels rendering server-provided schema forms).
 
 ### 1.2

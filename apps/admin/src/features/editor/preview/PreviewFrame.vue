@@ -26,6 +26,8 @@ function clamp(value: number): number {
 }
 
 function onMessage(event: MessageEvent): void {
+  // The sandboxed frame (no `allow-same-origin`) has the opaque origin "null" and is the only sender.
+  if (event.origin !== 'null' || event.source !== frame.value?.contentWindow) return;
   const reported = parseHeightMessage(
     { origin: event.origin, source: event.source, data: event.data },
     frame.value?.contentWindow,
