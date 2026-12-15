@@ -4,7 +4,7 @@
 
 Plan recorded before authoring the user pages. Audience: WordPress editors maintaining image galleries and administrators installing/configuring the plugin. English follows README.md, docs/user-guide.md and the source UI catalogs.
 
-Evidence: plugin header (WordPress 6.4+, PHP 8.2+, version 0.9.0), docs/user-guide.md, existing CHANGELOG.md, apps/admin/src/i18n/*en.ts, PluginSettings.php, EmbedArguments.php, BuiltInLayouts.php and the individual layout schemas. Relevant tests include tests/wp/tests/{RestSettingsTest,PreviewRouteTest,ShortcodeTest,WpGalleryAccessPolicyTest}.php and apps/admin/tests/editor/*. The README's “Not in 1.0” layout list is older than the implemented registry: document all registered layouts, but do not assign them invented release versions.
+Evidence: plugin header (WordPress 6.4+, PHP 8.2+, version 0.9.0), docs/user-guide.md, existing CHANGELOG.md, apps/admin/src/i18n/*en.ts, PluginSettings.php, EmbedArguments.php, BuiltInLayouts.php and the individual layout schemas. Relevant tests include tests/wp/tests/{RestSettingsTest,PreviewRouteTest,ShortcodeTest,WpGalleryAccessPolicyTest}.php and apps/admin/tests/editor/*. Document all registered layouts, but do not assign them invented release versions.
 
 | Page | Reason |
 | --- | --- |

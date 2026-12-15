@@ -1,5 +1,9 @@
 # DONE
 
+## 2026-12-15 — README
+
+- Lead with gallery examples, the editor, installation and the first publish workflow.
+
 ## 2026-11-26 — Endpoint and rendering review
 
 - Enforce media visibility in renders, invalidate fragments after persisted media changes, bind REST targets to path IDs and save item edits atomically.
