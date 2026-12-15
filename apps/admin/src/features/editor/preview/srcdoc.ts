@@ -71,11 +71,13 @@ export function escapeHtmlAttr(value: string): string {
 
 /** Random hex token (message token and CSP nonce). */
 export function randomToken(bytes = 16): string {
+  if (typeof crypto?.getRandomValues !== 'function') {
+    throw new Error('Secure random number generator unavailable');
+  }
+
   const data = new Uint8Array(bytes);
   if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
     crypto.getRandomValues(data);
-  } else {
-    for (let i = 0; i < bytes; i += 1) data[i] = Math.floor(Math.random() * 256);
   }
   return Array.from(data, (b) => b.toString(16).padStart(2, '0')).join('');
 }
