@@ -42,7 +42,7 @@ Prefer a shortcode? Choose **Copy shortcode** in the gallery list and paste it i
 ## Help and documentation
 
 - [Choose a layout](pages/layouts.md) · [Manage photos and captions](pages/galleries.md) · [Embed a gallery](pages/embedding.md)
-- [Visibility and passwords](pages/settings-and-access.md) · [Troubleshooting](pages/troubleshooting.md) · [Changelog](pages/Changelog.md)
+- [Visibility and passwords](pages/settings-and-access.md) · [Troubleshooting](pages/troubleshooting.md) · [Changelog](https://sw-wordpress.github.io/sw-gallery/Changelog)
 
 The [full guide](pages/index.md) includes unreleased changes. Gallery import, export and cloud storage connections are currently unavailable.
 

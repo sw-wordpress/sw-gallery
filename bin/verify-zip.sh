@@ -103,7 +103,7 @@ if [ -f "$MAIN" ]; then
   case "$uri" in
     https://*example.* | '') err "Plugin URI is empty or a placeholder: '$uri'" ;;
   esac
-  if [ -f "$PKG/CHANGELOG.md" ] && ! grep -Eq "^## \[$header\]" "$PKG/CHANGELOG.md"; then
+  if [ -f "$PKG/CHANGELOG.md" ] && ! grep -Eq "^## ${header//./\\.} " "$PKG/CHANGELOG.md"; then
     err "CHANGELOG.md has no section for $header"
   fi
 else

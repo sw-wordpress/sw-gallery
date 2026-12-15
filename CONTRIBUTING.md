@@ -29,8 +29,8 @@ Browser tests (`bin/test-e2e.sh`) need Docker. A release ZIP can be built and ve
 
 ## Commits and pull requests
 
-Small, coherent commits; imperative English subject line, a short body that says why. No secrets, build output or backups. Update `CHANGELOG.md`
-(`[Unreleased]`) for user-visible changes. After opening a pull request wait for the automated reviews and answer every finding (fix it, or explain
+Small, coherent commits; imperative English subject line, a short body that says why. No secrets, build output or backups. Update `pages/Changelog.md`
+(`Unreleased`) for user-visible changes. After opening a pull request wait for the automated reviews and answer every finding (fix it, or explain
 why it does not apply).
 
 Vulnerabilities: do not open an issue, follow [SECURITY.md](SECURITY.md).

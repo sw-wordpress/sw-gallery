@@ -127,7 +127,7 @@ final class VerifyZipScriptTest extends TestCase
             'uninstall.php' => '<?php',
             'LICENSE' => "GNU GENERAL PUBLIC LICENSE\n",
             'THIRD-PARTY-NOTICES.md' => "# Third-party notices\n",
-            'CHANGELOG.md' => "# Changelog\n\n## [1.0.0] - 2026-01-01\n",
+            'CHANGELOG.md' => "# Changelog\n\n## 1.0.0 — 2026-01-01\n",
             // Aliasing internal classes is only supported since PHP 8.3; the package baseline is 8.2.
             'vendor/autoload.php' => '<?php namespace SWGallery\\WordPress; class Plugin {}'
                 . ' namespace SWGallery\\Core\\Domain\\Gallery; class Gallery {}',

@@ -16,7 +16,7 @@ else
 fi
 bin/version.sh set "$version"
 bin/version.sh check
-git add sw-gallery.php CHANGELOG.md apps/admin/package.json apps/admin/package-lock.json assets/package.json assets/package-lock.json assets/blocks/package.json assets/blocks/package-lock.json e2e/package.json e2e/package-lock.json
+git add sw-gallery.php pages/Changelog.md apps/admin/package.json apps/admin/package-lock.json assets/package.json assets/package-lock.json assets/blocks/package.json assets/blocks/package-lock.json e2e/package.json e2e/package-lock.json
 git commit -m "Release $version"
 git tag -a "$version" -m "Release $version"
 git push --atomic origin "HEAD:refs/heads/$branch" "refs/tags/$version"

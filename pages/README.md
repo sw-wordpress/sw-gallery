@@ -22,7 +22,7 @@ No separate developer API or external-import guide: link existing technical docs
 
 ## Build and update
 
-Edit the user Markdown and update Changelog.md in the same change. Keep the root CHANGELOG.md's engineering/release history intact; when releasing, reconcile both histories against the real release notes and move Unreleased entries only to the actual version/date. Recheck UI labels and defaults against code/tests, not just older README statements.
+Edit the user Markdown and update Changelog.md in the same change. It is the project's only changelog (also shipped in the ZIP as `CHANGELOG.md`); when releasing, move Unreleased entries only to the actual version/date (`bin/version.sh set`). Recheck UI labels and defaults against code/tests, not just older README statements.
 
 VitePress 1.6.4 is pinned; no documentation package.json, lockfile or checkout dependency installation. From the repository root, with Node.js 22 and npm available:
 

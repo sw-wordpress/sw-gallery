@@ -148,7 +148,7 @@ Defaults chosen during planning as low-risk details (AGENTS.md "Unsicherheit und
 
 | Topic | Decision |
 |---|---|
-| Version source | The plugin header `Version:` is the single source; `bin/version.sh check|set` keeps `SWGALLERY_VERSION`, the npm packages and the CHANGELOG in sync, drift fails CI (`composer check`, `VersionScriptTest`). |
+| Version source | The plugin header `Version:` is the single source; `bin/version.sh check|set` keeps `SWGALLERY_VERSION`, the npm packages and `pages/Changelog.md` (the only changelog) in sync, drift fails CI (`composer check`, `VersionScriptTest`). |
 | Release ZIP | `bin/build-zip.sh` is reproducible (same commit, same sha256), ships no `docs`/`bin`/tests, no vendor prefixing (no runtime dependencies; the script fails if one appears). `bin/verify-zip.sh` plus an install smoke test (`bin/test-zip-install.sh`) gate it. The block catalog name is md5 of the path string. |
 | Release workflows | `release.yml` on tags `v?X.Y.Z[-suffix]` reuses the CI workflows via `workflow_call`, publishes with `GITHUB_TOKEN` (pre-release for suffixed tags); nothing is signed (hook marked). `security-audit.yml` daily: shipped dependencies block, dev tooling and e2e are report-only. Action pinning stays on full tags. Supported matrix PHP 8.2-8.4 × WP 6.4/6.9/latest (+ trunk experimental, MariaDB/MySQL variants), defined for CI, not run locally. |
 | Reorder | A CASE-batched UPDATE of the rows that change (chunks of 1000) in the existing transaction; no move command needed (10k items: 21 queries, ~250 ms). Supersedes the M2-07 wording. |

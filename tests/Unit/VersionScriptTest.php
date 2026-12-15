@@ -50,13 +50,14 @@ final class VersionScriptTest extends TestCase
         self::assertSame(1, $code);
         self::assertStringContainsString('SWGALLERY_VERSION', $output);
         self::assertStringContainsString('package.json', $output);
-        self::assertStringContainsString('CHANGELOG.md', $output);
+        self::assertStringContainsString('pages/Changelog.md', $output);
 
         [$code, $output] = $this->sh($env . $script . ' set 1.3.0-rc.1');
         self::assertSame(0, $code, $output);
         self::assertSame('1.3.0-rc.1', trim((string) shell_exec($env . $script . ' get')));
-        $changelog = (string) file_get_contents($this->tmp . '/CHANGELOG.md');
-        self::assertMatchesRegularExpression('/## \[Unreleased\]\n\n## \[1\.3\.0-rc\.1\] - \d{4}-\d{2}-\d{2}/', $changelog);
+        $changelog = (string) file_get_contents($this->tmp . '/pages/Changelog.md');
+        self::assertMatchesRegularExpression('/## 1\.3\.0-rc\.1 — \d{4}-\d{2}-\d{2}\n\n- Fixture\n\n## 1\.2\.3 — /', $changelog);
+        self::assertStringNotContainsString('## Unreleased', $changelog);
         self::assertStringContainsString('"version": "1.3.0-rc.1"', (string) file_get_contents($this->tmp . '/assets/package.json'));
 
         [$code] = $this->sh($env . $script . ' set not-a-version');
@@ -67,6 +68,7 @@ final class VersionScriptTest extends TestCase
     {
         $dir = sys_get_temp_dir() . '/swg-version-' . bin2hex(random_bytes(4));
         mkdir($dir . '/assets', 0777, true);
+        mkdir($dir . '/pages', 0777, true);
         file_put_contents(
             $dir . '/sw-gallery.php',
             "<?php\n/**\n * Plugin Name:       X\n * Version:           1.2.3\n */\ndefine( 'SWGALLERY_VERSION', '1.2.3' );\n"
@@ -74,7 +76,7 @@ final class VersionScriptTest extends TestCase
         file_put_contents($dir . '/assets/package.json', "{\n  \"name\": \"x\",\n  \"version\": \"1.2.3\"\n}\n");
         $lock = array('version' => '1.2.3', 'packages' => array('' => array('version' => '1.2.3')));
         file_put_contents($dir . '/assets/package-lock.json', json_encode($lock, JSON_PRETTY_PRINT) . "\n");
-        file_put_contents($dir . '/CHANGELOG.md', "# Changelog\n\n## [Unreleased]\n\n## [1.2.3] - 2026-01-01\n");
+        file_put_contents($dir . '/pages/Changelog.md', "# Changelog\n\n## Unreleased\n\n- Fixture\n\n## 1.2.3 — 2026-01-01\n");
 
         return $dir;
     }

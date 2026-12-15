@@ -80,7 +80,9 @@ copy_tree() { # relative directory, find expression(s) selecting files
 step "staging production files"
 copy_file sw-gallery.php
 copy_file uninstall.php
-copy_file CHANGELOG.md
+# The single changelog lives in the user documentation and ships as CHANGELOG.md.
+[ -f "$ROOT/pages/Changelog.md" ] || die "required file missing: pages/Changelog.md"
+cp "$ROOT/pages/Changelog.md" "$PKG/CHANGELOG.md"
 copy_file LICENSE
 copy_file THIRD-PARTY-NOTICES.md
 # The GitHub README is not shipped; a wordpress.org readme.txt would be (none exists yet).

@@ -3,14 +3,14 @@
 How a version is cut, built, verified and published. Decisions: D8 (self-update module) and D9 (1.0 via GitHub releases only) in `decisions.md`.
 
 ## Version: one source
-The `Version:` header of `sw-gallery.php` is the source. `SWGALLERY_VERSION` (used for every `ver=` cache-busting parameter), the four `package.json` + lockfiles (`apps/admin`, `assets`, `assets/blocks`, `e2e`) and the newest `CHANGELOG.md` section must equal it.
+The `Version:` header of `sw-gallery.php` is the source. `SWGALLERY_VERSION` (used for every `ver=` cache-busting parameter), the four `package.json` + lockfiles (`apps/admin`, `assets`, `assets/blocks`, `e2e`) and the newest version section of `pages/Changelog.md` (the only changelog) must equal it.
 
 ```bash
 bin/version.sh get                 # print
 bin/version.sh check               # fails on drift; part of `composer check`, PHPUnit (VersionScriptTest) and the release workflow
 bin/version.sh set 1.0.0           # writes everywhere, turns "## [Unreleased]" into "## [1.0.0] - <today>", then checks
 ```
-The version utility also accepts pre-release suffixes (`1.0.0-rc.1`); verified update releases and `make release` accept stable `X.Y.Z` only. The compare links at the end of `CHANGELOG.md` are maintained by hand. `composer.json` has no `version` (Composer derives it; the ZIP does not ship it).
+The version utility also accepts pre-release suffixes (`1.0.0-rc.1`); verified update releases and `make release` accept stable `X.Y.Z` only. `bin/version.sh set` turns `## Unreleased` into `## X.Y.Z — <date>`; the ZIP ships the file as `CHANGELOG.md`. `composer.json` has no `version` (Composer derives it; the ZIP does not ship it).
 
 ## Procedure
 1. Verify the signing environment and trusted public keys against [the operations guide](GITHUB-UPDATES-BETRIEB.md).
@@ -29,7 +29,7 @@ Not shipped: tests, `e2e`, `apps`, `bin`, `docs` (docs live in the repository), 
 The block JSON catalog is named after the md5 of the **path** `assets/blocks/build/index.js` (WordPress rule), not of its content: the build order of blocks and `bin/i18n.sh` does not matter; the verifier checks the name.
 
 ## Verification
-`bin/verify-zip.sh <zip>` (static, also run by the workflow): intact ZIP named `sw-gallery-<semver>.zip` with everything below `sw-gallery/`; top-level and `assets/` allowlists; forbidden paths (tests, dev dependencies, `.env*`, `.npmrc`, lockfiles, `composer.json`, `*.dist`, source maps unless `SWG_ZIP_ALLOW_SOURCEMAPS=1`, TypeScript/Vue sources, coverage, docs, bin, e2e, apps, VCS/CI/editor files); content heuristics (private keys, GitHub/AWS/Slack/npm tokens, absolute developer paths such as `/var/www`, `/home/<user>`); header version = file name = `SWGALLERY_VERSION`, real Plugin URI, matching `CHANGELOG.md` section; `php -l` on every PHP file and a loading autoloader; required files (`LICENSE`, `THIRD-PARTY-NOTICES.md`, block, manifests with every referenced file, `.mo` per `.po`, block JSON catalog); size budget 3 MiB (`SWG_ZIP_MAX_BYTES`; the 0.1.0 ZIP is ~0.9 MiB). `TODO` markers are not checked (minified code). `VerifyZipScriptTest` builds tiny fake ZIPs and proves acceptance and rejection.
+`bin/verify-zip.sh <zip>` (static, also run by the workflow): intact ZIP named `sw-gallery-<semver>.zip` with everything below `sw-gallery/`; top-level and `assets/` allowlists; forbidden paths (tests, dev dependencies, `.env*`, `.npmrc`, lockfiles, `composer.json`, `*.dist`, source maps unless `SWG_ZIP_ALLOW_SOURCEMAPS=1`, TypeScript/Vue sources, coverage, docs, bin, e2e, apps, VCS/CI/editor files); content heuristics (private keys, GitHub/AWS/Slack/npm tokens, absolute developer paths such as `/var/www`, `/home/<user>`); header version = file name = `SWGALLERY_VERSION`, real Plugin URI, matching changelog section (`## X.Y.Z — date`); `php -l` on every PHP file and a loading autoloader; required files (`LICENSE`, `THIRD-PARTY-NOTICES.md`, block, manifests with every referenced file, `.mo` per `.po`, block JSON catalog); size budget 3 MiB (`SWG_ZIP_MAX_BYTES`; the 0.1.0 ZIP is ~0.9 MiB). `TODO` markers are not checked (minified code). `VerifyZipScriptTest` builds tiny fake ZIPs and proves acceptance and rejection.
 
 Install test: `bin/test-zip-install.sh <zip> [--keep]` verifies the ZIP, starts a throw-away WordPress + MariaDB (`tests/e2e-env/compose.zip.yml`, random port, own compose project, removed afterwards), installs the ZIP with `wp plugin install` + `activate` (source tree **not** mounted) and runs `e2e/zip/zip-smoke.spec.ts` via `e2e/playwright.zip.config.ts`: plugin active in the right version and admin app mounts with `ver=`, gallery created and rendered by the shortcode with a working lightbox, block editor registers the block from the ZIP, no failing plugin request or console error; afterwards `debug.log` must contain no PHP notice/warning/deprecation/fatal from `plugins/sw-gallery/`. `SWG_E2E_WP_IMAGE`/`SWG_E2E_CLI_IMAGE` select another WordPress/PHP. The normal `bin/test-e2e.sh` is unchanged.
 
