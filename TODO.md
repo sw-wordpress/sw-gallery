@@ -7,7 +7,7 @@ Every task ships with tests, i18n (en/de), docs and passes the Definition of Don
 
 ## 1.0 release readiness (2026-11-18)
 
-- [x] Show live layout examples and the WordPress editor in the README.
+- [x] Show layout examples, the editor, MCP support and feedback links in the README.
 
 - [ ] Confirm gallery preview and public embeds respect changes to an attachment’s parent visibility and combined item edits save together.
 

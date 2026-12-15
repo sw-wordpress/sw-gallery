@@ -2,7 +2,7 @@
 
 ## 2026-12-15 — README
 
-- Lead with gallery examples, the editor, installation and the first publish workflow.
+- Lead with gallery examples, the editor, installation and the first publish workflow. Highlight MCP support and invite feedback and contributions.
 
 ## 2026-11-26 — Endpoint and rendering review
 

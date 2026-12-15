@@ -6,6 +6,8 @@ Turn photos from your WordPress Media Library into a portfolio, an event album o
 
 Free and open source · WordPress 6.4+ · PHP 8.2+ · English and German
 
+**Full [WordPress MCP Adapter support](pages/ai-assistants.md) (unreleased).** On WordPress 6.9+, you can let an AI assistant create galleries from your Media Library, arrange photos and change layouts. You choose how much access to grant.
+
 | [Justified](https://wp-demo.stefanwarnat.de/sw-gallery/justified/) | [Mosaic](https://wp-demo.stefanwarnat.de/sw-gallery/mosaic/) | [Bubbles](https://wp-demo.stefanwarnat.de/sw-gallery/bubble-layout/) |
 | :---: | :---: | :---: |
 | [![Travel photos in even rows with widths that follow each photo’s proportions](docs/screenshots/swg-justified.jpg)](https://wp-demo.stefanwarnat.de/sw-gallery/justified/) | [![Travel photos fitted together as rectangular tiles](docs/screenshots/swg-mosaic.jpg)](https://wp-demo.stefanwarnat.de/sw-gallery/mosaic/) | [![Travel photos arranged in circles](docs/screenshots/swg-bubble-layout.jpg)](https://wp-demo.stefanwarnat.de/sw-gallery/bubble-layout/) |
@@ -17,6 +19,10 @@ Free and open source · WordPress 6.4+ · PHP 8.2+ · English and German
 - **Let visitors explore.** Photos adapt to the available space. Visitors can open a larger view in the lightbox and browse long albums page by page.
 
 ![SW Gallery editor in WordPress with 24 draggable photos, gallery details and preview controls](docs/editor.jpg)
+
+### A note from Stefan
+
+I’d love to hear how you use SW Gallery and what would make it better for you. I welcome all feedback and am happy to look into [feature requests and bug reports](https://github.com/sw-wordpress/sw-gallery/issues/new) and review [pull requests](https://github.com/sw-wordpress/sw-gallery/pulls).
 
 ## Install SW Gallery
 
