@@ -23,7 +23,7 @@ User-facing changes summarized from the repository's [existing changelog](https:
 
 ### Other topics
 
-- The README now shows three live layouts and the editor, highlights MCP support and links to feedback channels.
+- The README now shows three live layouts and the editor, highlights full WordPress MCP Adapter support and links to feedback channels.
 - Share MCP input schemas and permission checks across gallery tools to keep their behavior consistent.
 - Add searchable user documentation covering installation, editing, layouts, embedding, permissions, privacy and troubleshooting, with a navigable changelog and genuine demo screenshots of the overview, gallery list and Bubbles frontend.
 - Layout-setting explanations are available behind **?** help buttons to keep the sidebar shorter.

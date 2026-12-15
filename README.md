@@ -6,7 +6,7 @@ Turn photos from your WordPress Media Library into a portfolio, an event album o
 
 Free and open source · WordPress 6.4+ · PHP 8.2+ · English and German
 
-**Full [WordPress MCP Adapter support](pages/ai-assistants.md) (unreleased).** On WordPress 6.9+, you can let an AI assistant create galleries from your Media Library, arrange photos and change layouts. You choose how much access to grant.
+**Full [WordPress MCP Adapter support](pages/ai-assistants.md).** On WordPress 6.9+, you can let an AI assistant create galleries from your Media Library, arrange photos and change layouts. You choose how much access to grant.
 
 | [Justified](https://wp-demo.stefanwarnat.de/sw-gallery/justified/) | [Mosaic](https://wp-demo.stefanwarnat.de/sw-gallery/mosaic/) | [Bubbles](https://wp-demo.stefanwarnat.de/sw-gallery/bubble-layout/) |
 | :---: | :---: | :---: |
