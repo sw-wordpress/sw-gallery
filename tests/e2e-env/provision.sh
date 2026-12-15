@@ -39,6 +39,19 @@ if ! wp language core install de_DE; then
 fi
 wp language core is-installed de_DE
 wp option update timezone_string UTC >/dev/null
+# A pinned image older than the newest release shows the "WordPress x is available" nag above the app (layout specs
+# measure the top edge) and later provisioning commands re-cache the offer, so the nag itself is removed.
+mkdir -p /var/www/html/wp-content/mu-plugins
+cat > /var/www/html/wp-content/mu-plugins/swg-e2e-no-update-nag.php <<'PHP'
+<?php
+// E2E only: keep core update notices out of the measured admin layout.
+add_action( 'admin_init', static function () {
+	remove_action( 'admin_notices', 'update_nag', 3 );
+	remove_action( 'network_admin_notices', 'update_nag', 3 );
+	remove_action( 'admin_notices', 'maintenance_nag', 10 );
+	remove_action( 'network_admin_notices', 'maintenance_nag', 10 );
+} );
+PHP
 
 wp plugin activate sw-gallery
 
