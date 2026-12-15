@@ -6,7 +6,7 @@ Turn photos from your WordPress Media Library into a portfolio, an event album o
 
 Free and open source · WordPress 6.4+ · PHP 8.2+ · English and German
 
-**Full [WordPress MCP Adapter support](pages/ai-assistants.md).** On WordPress 6.9+, you can let an AI assistant create galleries from your Media Library, arrange photos and change layouts. You choose how much access to grant.
+**Full WordPress MCP Adapter support.** On WordPress 6.9+, install [MCP Adapter from WordPress.org](https://wordpress.org/plugins/mcp-adapter/) and [choose what your AI assistant can do](pages/ai-assistants.md#access-level), from browsing photos to creating galleries and changing layouts.
 
 | [Justified](https://wp-demo.stefanwarnat.de/sw-gallery/justified/) | [Mosaic](https://wp-demo.stefanwarnat.de/sw-gallery/mosaic/) | [Bubbles](https://wp-demo.stefanwarnat.de/sw-gallery/bubble-layout/) |
 | :---: | :---: | :---: |
@@ -69,7 +69,7 @@ WP-CLI commands include `wp swg render` and `wp swg repair`.
 
 ### AI assistants via MCP
 
-On WordPress 6.9 or newer, the [WordPress MCP Adapter](https://github.com/WordPress/mcp-adapter) exposes SW Gallery's `sw-gallery/*` abilities through its default MCP server at `/wp-json/mcp/mcp-adapter-default-server`.
+On WordPress 6.9 or newer, the [WordPress MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) exposes SW Gallery's `sw-gallery/*` abilities through its default MCP server at `/wp-json/mcp/mcp-adapter-default-server`.
 An MCP client connects over HTTPS with a WordPress user name and application password. SW Gallery starts with MCP access off. Enable `read` to inspect galleries, or `write` to create and edit them within the user's WordPress permissions.
 See the [MCP setup and Masonry example](pages/ai-assistants.md) for configuration and the gallery workflow.
 

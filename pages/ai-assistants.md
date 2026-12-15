@@ -1,12 +1,11 @@
 # MCP Server
 
-An AI assistant can manage SW Gallery through the default server provided by the [WordPress MCP Adapter](https://github.com/WordPress/mcp-adapter). SW Gallery registers its abilities with WordPress, and the adapter exposes them to the MCP client. The assistant works within the authenticated WordPress user's permissions.
+An AI assistant can manage SW Gallery through the default server provided by the [WordPress MCP Adapter](https://wordpress.org/plugins/mcp-adapter/). SW Gallery registers its abilities with WordPress, and the adapter exposes them to the MCP client. The assistant works within the authenticated WordPress user's permissions.
 
-Without the MCP Adapter plugin nothing of this exists on your site: no tools, no options, no extra screens.
+On WordPress 6.9 or newer, open **Plugins → Add New Plugin** and search for **MCP Adapter** by **WordPress.org**. Click **Install Now**, then **Activate**. SW Gallery’s MCP settings appear once the adapter is active.
 
 ## Requirements
 
-- WordPress **6.9 or newer** (it provides the Abilities API) and the **MCP Adapter** plugin, activated.
 - A dedicated WordPress user for the assistant with the lowest role that fits the job (Author or Editor; an Administrator only for administration tools).
 - An **application password** for that user (Users → Profile → Application Passwords). WordPress requires HTTPS for it.
 - An MCP client that connects to `https://<your-site>/wp-json/mcp/mcp-adapter-default-server` with HTTP Basic authentication (user name and application password).
