@@ -30,6 +30,7 @@ Changes by release, newest first. Entries under **Unreleased** are not yet publi
 - The editor preview accepts height reports only from its sandboxed frame, and preview tokens require the browser's secure random generator.
 - Update the bundled vue-i18n to 11.5.1 for published translation-sanitizer advisories.
 - The changelog lives only in this page; the README links to it and the plugin ZIP ships it as `CHANGELOG.md`.
+- Group dependency update proposals by tool family and run them weekly to keep the number of pull requests small.
 - Layout-setting explanations are available behind **?** help buttons to keep the sidebar shorter.
 
 ## 0.9.0 — 2026-11-17
