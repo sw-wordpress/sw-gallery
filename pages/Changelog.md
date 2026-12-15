@@ -1,6 +1,6 @@
 # Changelog
 
-User-facing changes summarized from the repository's [existing changelog](https://github.com/sw-wordpress/sw-gallery/blob/main/CHANGELOG.md). Dates below are the recorded version dates, not a new claim that an artifact has been published. Current documentation can describe implemented behavior not yet assigned a release version.
+Changes by release, newest first. Entries under **Unreleased** are not yet published. This file is the project's only changelog and is shipped in the plugin ZIP as `CHANGELOG.md`.
 
 ## Unreleased
 
@@ -28,6 +28,7 @@ User-facing changes summarized from the repository's [existing changelog](https:
 - Add searchable user documentation covering installation, editing, layouts, embedding, permissions, privacy and troubleshooting, with a navigable changelog and genuine demo screenshots of the overview, gallery list and Bubbles frontend.
 - The editor preview accepts height reports only from its sandboxed frame, and preview tokens require the browser's secure random generator.
 - Update the bundled vue-i18n to 11.5.1 for published translation-sanitizer advisories.
+- The changelog lives only in this page; the README links to it and the plugin ZIP ships it as `CHANGELOG.md`.
 - Layout-setting explanations are available behind **?** help buttons to keep the sidebar shorter.
 
 ## 0.9.0 — 2026-11-17
@@ -38,6 +39,8 @@ User-facing changes summarized from the repository's [existing changelog](https:
 - Add Overview, Media Overview, Settings and System Status, gallery usage counts, uploads and adding a media selection to a gallery.
 - Preview layout/settings in a sandboxed editor dialog; adjust editor tile size and retain unsaved state when a session expires.
 - Add Justified and Masonry layouts, Media Library usage links and confirmation before deleting images used in galleries.
+- Add WP-CLI commands `wp swg render` and `wp swg repair`, and layout API version 1 for `swg_register_layouts`.
+- Add a signed release process (`make release`) with a reproducible release ZIP, verifier and install smoke test.
 
 ### Bugs
 
@@ -50,6 +53,7 @@ User-facing changes summarized from the repository's [existing changelog](https:
 - Respect block-theme content widths for shortcode output and improve RTL/site-timezone display.
 - Remove all gallery statuses on opted-in uninstall, without deleting attachments.
 - Provide privacy-policy guidance, English/German documentation and reproducible release packages; strengthen input/encoding validation and dependency checks.
+- Bound gallery and image settings maps (32 KB, depth 6, 200 keys per level) and hex-escape the inline admin bootstrap data. An independent security review is in [docs/security.md](https://github.com/sw-wordpress/sw-gallery/blob/main/docs/security.md); shipped npm and Composer packages are audited daily and on lockfile changes.
 
 ## 0.1.0 — 2026-11-14
 
@@ -58,6 +62,7 @@ User-facing changes summarized from the repository's [existing changelog](https:
 - Introduce gallery creation/editing, image relations and ordering, local text overrides, role-based access and multisite support.
 - Provide the gallery administration app, Grid/Justified/Masonry layouts, lightbox, block, shortcode and PHP embedding.
 - Integrate Media Library usage/deletion checks and translated English/German interfaces.
+- Add the REST API `swg/v1`, the `swg_register_layouts` and `swg_register_import_providers` extension points, hooks and events, a render cache and WP-CLI commands under `wp swg`.
 
 ### Other topics
 

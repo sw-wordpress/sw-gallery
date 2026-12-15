@@ -110,7 +110,8 @@ SH
         }
         chmod($this->dir . '/bin/version.sh', 0700);
         file_put_contents($this->dir . '/sw-gallery.php', "<?php\n/**\n * Version:           0.1.0\n */\ndefine( 'SWGALLERY_VERSION', '0.1.0' );\n");
-        file_put_contents($this->dir . '/CHANGELOG.md', "# Changelog\n\n## [Unreleased]\n\n- Fixture\n\n## [0.1.0] - 2026-01-01\n");
+        mkdir($this->dir . '/pages');
+        file_put_contents($this->dir . '/pages/Changelog.md', "# Changelog\n\n## Unreleased\n\n- Fixture\n\n## 0.1.0 — 2026-01-01\n");
         foreach (['apps/admin', 'assets', 'assets/blocks', 'e2e'] as $project) {
             mkdir($this->dir . '/' . $project, 0700, true);
             file_put_contents($this->dir . '/' . $project . '/package.json', '{"version":"0.1.0"}');

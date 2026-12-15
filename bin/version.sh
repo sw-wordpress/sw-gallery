@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Single source of the plugin version: the "Version:" header of sw-gallery.php.
 #   bin/version.sh get            print the version
-#   bin/version.sh check          fail when SWGALLERY_VERSION, the npm packages (and lockfiles) or the CHANGELOG disagree with the header
-#   bin/version.sh set <semver>   write the version everywhere and turn "## [Unreleased]" of CHANGELOG.md into the release section
+#   bin/version.sh check          fail when SWGALLERY_VERSION, the npm packages (and lockfiles) or the changelog (pages/Changelog.md) disagree with the header
+#   bin/version.sh set <semver>   write the version everywhere and turn "## Unreleased" of pages/Changelog.md into the release section
 # Only needs bash and Node (JSON files are rewritten with the same 2-space layout npm uses). See docs/release.md.
 # SWG_VERSION_ROOT points the script at another tree (used by the unit test with a temporary copy).
 set -euo pipefail
 
 ROOT="${SWG_VERSION_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 PLUGIN="$ROOT/sw-gallery.php"
-CHANGELOG="$ROOT/CHANGELOG.md"
+CHANGELOG="$ROOT/pages/Changelog.md"
 NPM_PROJECTS=(apps/admin assets assets/blocks e2e)
 SEMVER='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?$'
 
@@ -40,7 +40,7 @@ json_set() {
   ' "$1" "$2"
 }
 changelog_version() {
-  sed -n -E 's/^## \[([0-9][^]]*)\].*/\1/p' "$CHANGELOG" | head -n1
+  sed -n -E 's/^## ([0-9]+\.[0-9]+\.[0-9]+[^ ]*) .*/\1/p' "$CHANGELOG" | head -n1
 }
 
 cmd_check() {
@@ -60,9 +60,9 @@ cmd_check() {
   done
   if [ -f "$CHANGELOG" ]; then
     v="$(changelog_version)"
-    [ "$v" = "$version" ] || { echo "newest CHANGELOG.md section is '[$v]', header says '$version'" >&2; errors=1; }
+    [ "$v" = "$version" ] || { echo "newest pages/Changelog.md section is '$v', header says '$version'" >&2; errors=1; }
   else
-    echo "CHANGELOG.md is missing" >&2
+    echo "pages/Changelog.md is missing" >&2
     errors=1
   fi
   [ "$errors" = 0 ] || fail "version drift (fix with: bin/version.sh set <semver>)"
@@ -72,9 +72,9 @@ cmd_check() {
 cmd_set() {
   local version="${1:-}" today file
   [[ "$version" =~ $SEMVER ]] || fail "usage: version.sh set <semver> (e.g. 1.0.0 or 1.0.0-rc.1)"
-  [ -f "$CHANGELOG" ] || fail "CHANGELOG.md is missing"
-  grep -q '^## \[Unreleased\]' "$CHANGELOG" || fail "CHANGELOG.md has no '## [Unreleased]' section"
-  if grep -q "^## \[$version\]" "$CHANGELOG"; then fail "CHANGELOG.md already has a section for $version"; fi
+  [ -f "$CHANGELOG" ] || fail "pages/Changelog.md is missing"
+  grep -q '^## Unreleased$' "$CHANGELOG" || fail "pages/Changelog.md has no '## Unreleased' section"
+  if grep -Eq "^## ${version//./\\.} " "$CHANGELOG"; then fail "pages/Changelog.md already has a section for $version"; fi
   sed -i -E "s/^( \*[[:space:]]+Version:[[:space:]]+)[^[:space:]]+[[:space:]]*\$/\1$version/" "$PLUGIN"
   sed -i -E "s/^(define\( 'SWGALLERY_VERSION', ')[^']+(' \);)/\1$version\2/" "$PLUGIN"
   for project in "${NPM_PROJECTS[@]}"; do
@@ -83,7 +83,7 @@ cmd_set() {
     done
   done
   today="$(date -u +%F)"
-  sed -i -E "s/^## \[Unreleased\]\$/## [Unreleased]\n\n## [$version] - $today/" "$CHANGELOG"
+  sed -i -E "s/^## Unreleased\$/## $version — $today/" "$CHANGELOG"
   cmd_check
 }
 
