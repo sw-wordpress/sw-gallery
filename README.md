@@ -12,6 +12,8 @@
 Gallery management and presentation on top of the WordPress Media Library. Galleries only reference attachments:
 images are never copied, moved or deleted by gallery operations.
 
+[Demo](https://wp-demo.stefanwarnat.de/sw-gallery/)
+
 ## Features
 
 - **Gallery management** in an admin app (Vue 3, Quasar): list with search and status filter, editor with drag and drop and keyboard
