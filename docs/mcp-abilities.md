@@ -84,7 +84,7 @@ Attachments are never created, modified or deleted by any ability (CODE-STYLE §
 
 `assign-items` – Add attachments to a gallery. Input: `id`, `attachmentIds` (1..500 ints ≥ 1, deduplicated), `expectedRevision`. Output: `{added, alreadyAssigned, missing, revision}`; skipped ids are reported, not errors.
 
-`update-item` – Input: `id`, `itemId`, `expectedRevision`, `overrides` (`{title, caption, alt}`, each string ≤ limits or `null` = inherit, partial) and/or `settings` (replaces the item map, validated against the layout). At least one of both. As in REST, a combined request writes settings first and overrides second, with a revision step for each. On failure the first change may already be stored. Re-read the item and gallery revision before retrying. Output: `{item, revision}`.
+`update-item` – Input: `id`, `itemId`, `expectedRevision`, `overrides` (`{title, caption, alt}`, each string ≤ limits or `null` = inherit, partial) and/or `settings` (replaces the item map, validated against the layout). At least one of both. As in REST, a combined request saves settings and overrides together under one revision. Re-read the item and gallery revision after a revision conflict before retrying. Output: `{item, revision}`.
 
 `reorder-items` – Input: `id`, `itemIds` (complete ordered permutation, ≤ 10000), `expectedRevision`. Atomic; wrong set ⇒ `swg_invalid_order`, nothing written. Output: `{itemCount, revision}`.
 

@@ -10,12 +10,23 @@ versions follow [Semantic Versioning](https://semver.org/). The version number l
 - Click-to-set focal point in the image details (drag, arrow keys, square crop preview); it is used as the centre of the visible part in every cropping layout, now including grid, honeycomb, jigsaw and scattered.
 - Hover texts (image title and/or caption) with four animations (slide from bottom/top, full-surface overlay, fade), uniform for every layout; configurable per gallery with a site-wide default.
 - Per-gallery page size ("Images per page", editor layout panel); the shortcode attribute `per_page` overrides it, the site setting is the fallback.
+- Optional WordPress MCP Adapter integration on WordPress 6.9+ for gallery, item, layout and media tools, display settings and diagnostics. Access is off by default, with permission tiers, strict confirmation for destructive actions and an audit trail; the plugin still supports WordPress 6.4+ without MCP.
+- Searchable user documentation covering installation, editing, layouts, embedding, permissions and troubleshooting.
 
 ### Changed
 - Layout settings in the editor: explanatory texts moved behind small "?" buttons next to the labels (click, tap or Enter opens them), so the sidebar is shorter.
+- Cache public gallery HTML across requests using bounded WordPress transients, with database storage when no persistent object cache is available.
+- Show the active render-cache backend in a single System Status label.
 
 ### Fixed
+- Save combined image text overrides and item settings together under one revision.
 - Show a warning in Overview and System Status when the database schema is newer than the installed plugin, with an actionable save error.
+
+### Security
+- Respect attachment and parent-post visibility in public embeds and authorized previews; invalidate cached fragments when visibility changes.
+- Enforce gallery password protection when reading or duplicating galleries through management interfaces.
+- Bind REST object identities to URL path parameters rather than query or body values.
+- Reject native WordPress gallery writes that bypass the gallery service's permission and revision checks.
 
 ## [0.9.0] - 2026-11-17
 
