@@ -23,8 +23,8 @@ jobs:
     name: Style, static analysis, unit tests, translations
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: shivammathur/setup-php@2.37.1
+      - uses: actions/checkout@v7.0.1
+      - uses: shivammathur/setup-php@2.40.0
         with:
           php-version: '8.2'
           extensions: mbstring, zip, sodium
@@ -76,8 +76,8 @@ jobs:
           --health-cmd="${{ matrix.db_health }}"
           --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: shivammathur/setup-php@2.37.1
+      - uses: actions/checkout@v7.0.1
+      - uses: shivammathur/setup-php@2.40.0
         with:
           php-version: ${{ matrix.php }}
           extensions: mysqli, mbstring, gd, zip, sodium
@@ -111,8 +111,8 @@ jobs:
           --health-cmd="healthcheck.sh --connect --innodb_initialized"
           --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: shivammathur/setup-php@2.37.1
+      - uses: actions/checkout@v7.0.1
+      - uses: shivammathur/setup-php@2.40.0
         with:
           php-version: '8.3'
           extensions: mysqli, mbstring, gd, zip, sodium
@@ -129,7 +129,7 @@ jobs:
         run: |
           mkdir -p coverage
           composer test:coverage
-      - uses: actions/upload-artifact@v4.6.2
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: php-coverage
           path: coverage/clover.xml
@@ -152,18 +152,18 @@ jobs:
           if [ -z "$SONAR_TOKEN" ]; then
             echo "SONAR_TOKEN is not available (fork or not configured): skipping the SonarQube Cloud upload."
           fi
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v7.0.1
         if: env.SONAR_TOKEN != ''
         with:
           fetch-depth: 0
-      - uses: actions/download-artifact@v4.3.0
+      - uses: actions/download-artifact@v8.0.2
         if: env.SONAR_TOKEN != ''
         with:
           name: php-coverage
           path: coverage
       # The JavaScript coverage is measured here again (cheap) because artifacts do not cross workflow files;
       # js.yml remains the gate, this only feeds SonarQube Cloud.
-      - uses: actions/setup-node@v4.4.0
+      - uses: actions/setup-node@v7.2.0
         if: env.SONAR_TOKEN != ''
         with:
           node-version-file: apps/admin/.nvmrc
@@ -176,7 +176,7 @@ jobs:
       - name: Analyze code and import coverage
         if: env.SONAR_TOKEN != ''
         # SonarSource/sonarqube-scan-action pinned by commit (tag v5.x).
-        uses: SonarSource/sonarqube-scan-action@4d1dc0c91ee400dcf8a6dddf2f705ac36542e304
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16
         with:
           args: >-
             -Dsonar.organization=${{ vars.SONAR_ORGANIZATION || 'sw-wordpress' }}
