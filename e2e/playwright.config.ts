@@ -3,6 +3,8 @@ import { loadGeneratedEnv } from './support/env';
 
 loadGeneratedEnv();
 
+const GLOBAL_SETTINGS_SPECS = ['**/settings-page.spec.ts'];
+
 export default defineConfig({
   testDir: './tests',
   globalSetup: './global-setup.ts',
@@ -25,5 +27,15 @@ export default defineConfig({
     video: 'off',
     viewport: { width: 1280, height: 900 },
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'chromium', testIgnore: GLOBAL_SETTINGS_SPECS, use: { ...devices['Desktop Chrome'] } },
+    // Specs that change site-wide settings (lightbox, default layout, page size) run after everything else: parallel
+    // workers render galleries with those settings and would see them flip (missing lightbox, fewer images).
+    {
+      name: 'global-settings',
+      testMatch: GLOBAL_SETTINGS_SPECS,
+      dependencies: ['chromium'],
+      use: { ...devices['Desktop Chrome'] },
+    },
+  ],
 });

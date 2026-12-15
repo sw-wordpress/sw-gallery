@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { deflateSync } from 'node:zlib';
 import type { APIRequestContext, APIResponse, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
@@ -198,7 +199,15 @@ export class GalleryFixtures {
   }
 
   /** Uploads a tiny real image through `POST /media` (type and decodability are checked by the server). */
-  async uploadImage(title: string, buffer: Buffer, filename = 'e2e.png'): Promise<MediaRecord> {
+  /**
+   * The file name is unique per upload: WordPress picks "e2e-N.png" by checking which names exist and writes afterwards, so
+   * parallel workers uploading the same name can pick the same one and overwrite each other's file (wrong sizes in renders).
+   */
+  async uploadImage(
+    title: string,
+    buffer: Buffer,
+    filename = `e2e-${randomBytes(6).toString('hex')}.png`,
+  ): Promise<MediaRecord> {
     const response = await this.request.post(joinUrl(this.bootstrap.restRoot, 'media'), {
       headers: this.headers(),
       multipart: { file: { name: filename, mimeType: 'image/png', buffer }, title },
