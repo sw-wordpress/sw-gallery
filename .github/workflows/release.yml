@@ -17,7 +17,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4.2.2
-      - uses: shivammathur/setup-php@2.33.0
+      - uses: shivammathur/setup-php@2.37.1
         with:
           php-version: '8.2'
           extensions: zip, sodium, mbstring
