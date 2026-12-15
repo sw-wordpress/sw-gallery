@@ -39,6 +39,9 @@ if ! wp language core install de_DE; then
 fi
 wp language core is-installed de_DE
 wp option update timezone_string UTC >/dev/null
+# The provisioning network access cached update offers. A pinned image older than the newest release would show the
+# "WordPress x is available" nag above the app (layout specs measure the top edge); web containers never call out.
+wp eval 'delete_site_transient( "update_core" ); delete_site_transient( "update_plugins" ); delete_site_transient( "update_themes" );'
 
 wp plugin activate sw-gallery
 
