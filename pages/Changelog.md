@@ -10,6 +10,7 @@ Changes by release, newest first. Entries under **Unreleased** are not yet publi
 - Show image titles/captions on hover or focus with four animations; set defaults site-wide or per gallery.
 - Set **Images per page** per gallery, with a shortcode override when needed.
 - Let AI assistants read and edit galleries through the MCP Adapter plugin on WordPress 6.9+, with access off by default and an audit trail for changes. The [MCP guide](ai-assistants.md) covers installing the adapter from WordPress.org and creating a Masonry gallery from the Media Library.
+- MCP integration is optional; the plugin keeps supporting WordPress 6.4+ without it.
 - Choose the MCP access level in Gallery Settings. Additional levels allow permanent removal with a strict JSON boolean confirmation and administration of display settings and diagnostics.
 
 ### Bugs
@@ -17,7 +18,7 @@ Changes by release, newest first. Entries under **Unreleased** are not yet publi
 - Respect media visibility in gallery previews and public embeds, including after attachment or parent changes.
 - Bind REST operations to the URL path and save image settings and text changes together.
 - Cache public gallery HTML across requests with WordPress transients. System Status shows the storage backend in a single label.
-- Route gallery edits and trash actions through the permission and revision checks in the gallery service.
+- Prevent native WordPress editing, bulk-edit and lifecycle actions from bypassing the gallery service's permission and revision checks.
 - Overview and System Status warn when the database schema is newer than the plugin, and saving gives an actionable error.
 - Enforce gallery passwords when reading or copying galleries through the management interfaces.
 
