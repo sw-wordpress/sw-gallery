@@ -2,7 +2,7 @@
 
 Changes by release, newest first. This file is the project's only changelog and is shipped in the plugin ZIP as `CHANGELOG.md`.
 
-## 1.0.0 — In preparation
+## Unreleased
 
 ### Feature
 
