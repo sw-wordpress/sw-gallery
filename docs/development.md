@@ -91,7 +91,7 @@ Other WordPress version locally: `SWG_WP_VERSION='6.4.*' bin/wp-version.sh` (als
 
 ## CI
 `.github/workflows/tests.yml`: style/PHPStan/unit/i18n/`composer audit`, WordPress suite (PHP x WordPress matrix, single site + multisite, database service),
-coverage gate, Sonar upload (matrix: see above). Further workflows: `js.yml`, `e2e.yml`, `security-audit.yml` (daily dependency audit), `release.yml` (tag -> ZIP -> GitHub release, `release.md`); `tests.yml`, `js.yml` and `e2e.yml` run only on pull requests; the protected release job validates artifacts without running suites. Action versions are pinned to full tags. The Sonar job runs only when the `SONAR_TOKEN` secret exists (not for forks); the
+coverage gate, Sonar upload (matrix: see above). Further workflows: `js.yml`, `e2e.yml`, `security-audit.yml` (daily dependency audit), `release.yml` (tag -> ZIP -> GitHub release, `release.md`); `tests.yml`, `js.yml` and `e2e.yml` run only on pull requests (`tests.yml` can also be started manually, which refreshes the SonarQube Cloud analysis of `main`); the protected release job validates artifacts without running suites. Action versions are pinned to full tags. The Sonar job runs only when the `SONAR_TOKEN` secret exists (not for forks); the
 organisation comes from the variable `SONAR_ORGANIZATION` (default `sw-wordpress`).
 
 ## Dependency security
