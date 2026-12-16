@@ -64,7 +64,7 @@ watch(
         <q-icon :name="view.item.missing ? 'r_broken_image' : 'r_image'" size="36px" />
       </span>
       <span class="swg-tile__check" aria-hidden="true"><q-icon name="r_check" size="16px" /></span>
-      <span class="swg-tile__pos swg-num" aria-hidden="true">{{ index + 1 }}</span>
+      <span class="swg-tile__pos swg-num" aria-hidden="true" v-bind="{ 'data-pos': index + 1 }"></span>
       <span class="swg-tile__badges" aria-hidden="true">
         <q-icon v-if="isCover" name="r_star" size="16px" />
         <q-icon v-if="view.edited" name="r_edit" size="16px" />
@@ -131,6 +131,10 @@ watch(
 .is-selected .swg-tile__check {
   background: var(--swg-primary);
   color: var(--swg-on-media);
+}
+.swg-tile__pos::before {
+	/* Generated content: the number is decoration and must not count as visible text for the accessible name. */
+	content: attr(data-pos);
 }
 .swg-tile__pos {
   position: absolute;

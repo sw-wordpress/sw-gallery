@@ -126,7 +126,9 @@ final class ConsistencyRepair {
 				$after = max( $after, $cover['meta_id'] );
 				$progress->found( RepairReport::DANGLING_COVERS, $cover['gallery_id'] );
 				// Value-specific delete: a cover changed meanwhile is left alone.
-				if ( $apply && delete_post_meta( $cover['gallery_id'], '_thumbnail_id', $cover['attachment_id'] ) ) {
+				/** @var positive-int $cover_gallery_id */
+				$cover_gallery_id = $cover['gallery_id'];
+				if ( $apply && delete_post_meta( $cover_gallery_id, '_thumbnail_id', $cover['attachment_id'] ) ) {
 					$progress->fixed( RepairReport::DANGLING_COVERS );
 					$this->revisions->bump( $cover['gallery_id'] );
 				}

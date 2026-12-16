@@ -287,6 +287,7 @@ final class WpGalleryRepository implements GalleryRepositoryInterface {
 	}
 
 	private function write_settings( int $id, GallerySettings $settings ): void {
+		/** @var positive-int $id */
 		$json = wp_json_encode( (object) $settings->values );
 		if ( false === $json ) {
 			throw new \InvalidArgumentException( 'The gallery settings cannot be encoded as JSON.' );
@@ -309,6 +310,7 @@ final class WpGalleryRepository implements GalleryRepositoryInterface {
 	}
 
 	private function write_cover( int $id, ?int $attachment_id ): void {
+		/** @var positive-int $id */
 		// Direct meta instead of set_post_thumbnail(): that rejects ids that are not (yet) image attachments, and
 		// whether an id may be used is decided by the access policy, not by the storage.
 		if ( null === $attachment_id ) {
