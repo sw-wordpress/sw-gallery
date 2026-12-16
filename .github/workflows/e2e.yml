@@ -39,7 +39,7 @@ jobs:
           CI: "true"
           SWG_E2E_WP_IMAGE: ${{ matrix.wp_image }}
           SWG_E2E_CLI_IMAGE: ${{ matrix.cli_image }}
-        run: bin/test-e2e.sh
+        run: bin/test-e2e.sh -- --retries=0
       - name: Upload Playwright report and traces
         if: failure()
         uses: actions/upload-artifact@v7.0.2

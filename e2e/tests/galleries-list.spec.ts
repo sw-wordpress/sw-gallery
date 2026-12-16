@@ -17,10 +17,10 @@ const PREFIX = uniquePrefix('list');
 const MORE = uniquePrefix('paging');
 const ROLE_PREFIX = uniquePrefix('roles');
 const SEED = uniquePrefix('seed');
-const PURGE = [PREFIX, MORE, ROLE_PREFIX, SEED];
+const PURGE = [PREFIX, MORE, ROLE_PREFIX];
 
 /**
- * Read-only fixture set per worker (the file runs in parallel, so no test depends on another one): Alpha, Alpha two
+ * Read-only fixture set per test group (the file runs in parallel, so no test depends on another one): Alpha, Alpha two
  * (drafts), Beta (published), Secret (private) and Gone (trashed). Tests that change data create their own galleries.
  */
 let seeded: Promise<void> | null = null;
@@ -100,7 +100,14 @@ test.beforeAll(async ({ browser, baseURL }) => {
   admin = await adminFixtures(browser, baseURL);
 });
 
+async function purgeSeed(): Promise<void> {
+  // Playwright can run another group from this file in the same worker after afterAll.
+  seeded = null;
+  await admin.purge(SEED);
+}
+
 test.afterAll(async () => {
+  await purgeSeed();
   for (const prefix of PURGE) await admin.purge(prefix);
 });
 
@@ -693,4 +700,18 @@ test('dark mode of the first-run empty state is readable (screenshot)', async ({
   ).toEqual([]);
   await shot(page, 'galleries-empty-dark');
   await context.close();
+});
+
+test('a reused worker can seed the trash again after cleanup', async () => {
+  const query = { search: SEED, status: 'trash' };
+  await ensureSeed();
+  const [original] = await admin.list(query);
+  expect(original).toBeDefined();
+  await purgeSeed();
+  expect(await admin.list(query)).toEqual([]);
+
+  await ensureSeed();
+  const restored = await admin.list(query);
+  expect(restored).toMatchObject([{ title: `${SEED} Gone`, status: 'trash' }]);
+  expect(restored[0]?.id).not.toBe(original?.id);
 });

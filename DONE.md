@@ -1,5 +1,9 @@
 # DONE
 
+## 2026-12-16 — Gallery list E2E (M5-07)
+
+- [CI run 49887900130](https://github.com/sw-wordpress/sw-gallery/actions/runs/49887900130) reused worker 1 after the first group purged its galleries. Reset the cached seed promise during cleanup and cover seeding twice across a purge.
+
 ## 2026-12-15 — README
 
 - Lead with gallery examples, the editor, installation and the first publish workflow. Link to MCP Adapter on WordPress.org, document installation and invite feedback and contributions.
