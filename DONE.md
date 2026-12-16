@@ -2,7 +2,7 @@
 
 ## 2026-12-16 — Gallery list E2E (M5-07)
 
-- [CI run 49887900130](https://github.com/sw-wordpress/sw-gallery/actions/runs/49887900130) reused worker 1 after the first group purged its galleries. Reset the cached seed promise during cleanup and cover seeding twice across a purge.
+- [CI run 49887900130](https://github.com/sw-wordpress/sw-gallery/actions/runs/49887900130) reused worker 1 after the first group purged its galleries. Reset the cached seed promise during cleanup and cover seeding twice across a purge. The conflict test also waits for the save button to become actionable after the revision refresh.
 
 ## 2026-12-15 — README
 

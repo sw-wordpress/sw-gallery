@@ -313,11 +313,13 @@ test.describe('as administrator', () => {
     ).toBe(200);
 
     await sheet(page).getByLabel('Title').fill(`${gallery.title} mine`);
-    await sheet(page).getByRole('button', { name: 'Save changes' }).click();
+    const save = sheet(page).getByRole('button', { name: 'Save changes' });
+    await save.click();
     await expect(sheet(page).getByRole('alert')).toContainText('changed elsewhere');
     await expect(sheet(page).getByLabel('Title')).toHaveValue(`${gallery.title} mine`);
-    // Retry with the fresh revision succeeds.
-    await sheet(page).getByRole('button', { name: 'Save changes' }).click();
+    // The conflict alert precedes the refresh. Quasar ignores clicks while loading without disabling the button.
+    await expect(save).toHaveAttribute('tabindex', '0');
+    await save.click();
     await expect(card(page, `${gallery.title} mine`)).toBeVisible();
     await expect(sheet(page)).toHaveCount(0);
   });
