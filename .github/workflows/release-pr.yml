@@ -7,14 +7,14 @@ jobs:
   signed-package:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: shivammathur/setup-php@2.37.1
+      - uses: actions/checkout@v7.0.1
+      - uses: shivammathur/setup-php@2.40.0
         with:
           php-version: '8.2'
           extensions: sodium, zip, mbstring
           tools: composer:v2
           coverage: none
-      - uses: actions/setup-node@v4.4.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: apps/admin/.nvmrc
       - run: sudo apt-get update && sudo apt-get install -y gettext

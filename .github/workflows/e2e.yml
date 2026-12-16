@@ -24,8 +24,8 @@ jobs:
             wp_image: wordpress:6.9-php8.3-apache
             cli_image: wordpress:cli-php8.3
     steps:
-      - uses: actions/checkout@v4.2.2
-      - uses: actions/setup-node@v4.4.0
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: e2e/.nvmrc
           cache: npm
@@ -42,7 +42,7 @@ jobs:
         run: bin/test-e2e.sh
       - name: Upload Playwright report and traces
         if: failure()
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: playwright-${{ matrix.wp }}
           path: |
