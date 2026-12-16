@@ -407,7 +407,7 @@ msgstr ""
 #: packages/wordpress/src/Mcp/Ability/CreateGalleryAbility.php:77
 #: packages/wordpress/src/Mcp/Ability/UpdateGalleryAbility.php:65
 #: packages/wordpress/src/Mcp/Ability/UpdateItemAbility.php:74
-#: packages/wordpress/src/Rest/AbstractController.php:125
+#: packages/wordpress/src/Rest/AbstractController.php:136
 #, php-format
 msgid "%s is too large or nested too deeply."
 msgstr ""
@@ -1005,7 +1005,7 @@ msgstr ""
 msgid "A required parameter is missing."
 msgstr ""
 
-#: packages/wordpress/src/Rest/LayoutPresenter.php:63
+#: packages/wordpress/src/Rest/LayoutPresenter.php:64
 msgid "Grid"
 msgstr ""
 
@@ -1067,108 +1067,108 @@ msgstr ""
 msgid "Gallery diagnostic (visible to editors only): the shortcode needs a valid gallery id, for example [sw_gallery id=\"123\"]."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:34
+#: packages/wordpress/src/Support/CoreMessages.php:35
 msgid "The gallery is in a state that does not allow this operation."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:35
+#: packages/wordpress/src/Support/CoreMessages.php:36
 msgid "The gallery item was not found."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:36
+#: packages/wordpress/src/Support/CoreMessages.php:37
 msgid "The gallery was changed by someone else."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:37
+#: packages/wordpress/src/Support/CoreMessages.php:38
 msgid "The gallery was not found."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:38
+#: packages/wordpress/src/Support/CoreMessages.php:39
 msgid "The import provider reported an error."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:39
+#: packages/wordpress/src/Support/CoreMessages.php:40
 msgid "The layout is not registered."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:40
+#: packages/wordpress/src/Support/CoreMessages.php:41
 msgid "The new owner must be an existing user who may write posts."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:41
+#: packages/wordpress/src/Support/CoreMessages.php:42
 msgid "The operation was prevented by an extension."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:42
+#: packages/wordpress/src/Support/CoreMessages.php:43
 msgid "The order must contain every item of the gallery exactly once."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:43
+#: packages/wordpress/src/Support/CoreMessages.php:44
 msgid "The settings are invalid."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:44
+#: packages/wordpress/src/Support/CoreMessages.php:45
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:45
+#: packages/wordpress/src/Support/CoreMessages.php:46
 msgid "A required value is missing."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:46
+#: packages/wordpress/src/Support/CoreMessages.php:47
 msgid "A responsive value must be a plain value or an object."
 msgstr ""
 
 #. translators: %d or %s: a number or a schema type
-#: packages/wordpress/src/Support/CoreMessages.php:48
+#: packages/wordpress/src/Support/CoreMessages.php:49
 #, php-format
 msgid "At least %d entries are needed."
 msgstr ""
 
 #. translators: %d or %s: a number or a schema type
-#: packages/wordpress/src/Support/CoreMessages.php:50
+#: packages/wordpress/src/Support/CoreMessages.php:51
 #, php-format
 msgid "At most %d entries are allowed."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:51
+#: packages/wordpress/src/Support/CoreMessages.php:52
 msgid "The breakpoint is not supported."
 msgstr ""
 
 #. translators: %d or %s: a number or a schema type
-#: packages/wordpress/src/Support/CoreMessages.php:53
+#: packages/wordpress/src/Support/CoreMessages.php:54
 #, php-format
 msgid "The value allows at most %d characters."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:54
+#: packages/wordpress/src/Support/CoreMessages.php:55
 msgid "The value is not one of the allowed options."
 msgstr ""
 
-#: packages/wordpress/src/Support/CoreMessages.php:55
+#: packages/wordpress/src/Support/CoreMessages.php:56
 msgid "The value is not valid UTF-8."
 msgstr ""
 
 #. translators: %d or %s: a number or a schema type
-#: packages/wordpress/src/Support/CoreMessages.php:57
+#: packages/wordpress/src/Support/CoreMessages.php:58
 #, php-format
 msgid "The value must be at least %s."
 msgstr ""
 
 #. translators: %d or %s: a number or a schema type
-#: packages/wordpress/src/Support/CoreMessages.php:59
+#: packages/wordpress/src/Support/CoreMessages.php:60
 #, php-format
 msgid "The value must be at most %s."
 msgstr ""
 
 #. translators: %d or %s: a number or a schema type
-#: packages/wordpress/src/Support/CoreMessages.php:61
+#: packages/wordpress/src/Support/CoreMessages.php:62
 #, php-format
 msgid "The value must be of type %s."
 msgstr ""
 
 #. translators: %d or %s: a number or a schema type
-#: packages/wordpress/src/Support/CoreMessages.php:63
+#: packages/wordpress/src/Support/CoreMessages.php:64
 #, php-format
 msgid "The value needs at least %d characters."
 msgstr ""
