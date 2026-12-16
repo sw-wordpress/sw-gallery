@@ -19,7 +19,8 @@ Every task ships with tests, i18n (en/de), docs and passes the Definition of Don
 - [ ] Run full E2E on the release candidate without retries (M5-07). Check for recurring Scattered lightbox and gallery deep-link failures. The overview count and Scattered RTL assertions were stabilized during the audit.
 - [ ] Refresh SonarCloud for the release candidate and triage the older main-branch findings (M5-13).
 - [x] Verify release-tag protection and required reviewer settings against the [operator guide](docs/GITHUB-UPDATES-BETRIEB.md). The environment already allows numeric release tags, but the API showed no required-reviewer rule and no active tag-targeting ruleset.
-- [ ] Approve the 1.0 version bump and publication after acceptance (M5-15). Use an unprefixed tag with the current environment policy.
+- [x] Agree the target version: Stefan requested preparation of 1.0.0 on 2026-12-16, the first stable release after the 0.9 development release.
+- [ ] Approve the 1.0.0 version bump and publication after acceptance (M5-15). Preparation is not publication approval. Use an unprefixed tag with the current environment policy.
 
 ## Editor workspace follow-up (2026-11-15)
 

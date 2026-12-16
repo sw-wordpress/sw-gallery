@@ -39,6 +39,8 @@ Every change to user-facing text updates all languages (English + German minimum
 
 Bei jeder Änderung muss `pages/Changelog.md` im selben Arbeitsschritt aktualisiert werden. Noch nicht veröffentlichte Änderungen werden unter `Unreleased` in der passenden Kategorie `Feature`, `Bugs` oder `Other topics` eingetragen. Beschreibe die Änderung knapp und sachlich; fasse zusammengehörige Änderungen zusammen und vermeide doppelte Einträge. Kategorien und Versionsabschnitte dürfen nur erscheinen, wenn sie Einträge enthalten. Bei einer Veröffentlichung werden die zugehörigen Unreleased-Einträge der tatsächlichen Version mit Veröffentlichungsdatum zugeordnet.
 
+Dependency-Updates je Release beziehungsweise unter `Unreleased` ausschließlich unter einer gemeinsamen Überschrift `Dependencies` kompakt zusammenfassen, nicht als einzelne Bibliotheks-/Versionsmeldungen über andere Kategorien verstreuen. Das gilt auch für abgeleitete Release Notes; keine leeren Abschnitte anlegen.
+
 - Verfasse Dokumentation möglichst knapp und ohne Wiederholungen, um Tokens zu sparen. Beschränke sie auf nötige Entscheidungen, Sicherheitsdetails und Testhinweise; verlinke vorhandene Dokumentation statt Inhalte zu duplizieren.
 
 ## Tests und Coverage

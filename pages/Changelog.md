@@ -24,17 +24,21 @@ Changes by release, newest first. Entries under **Unreleased** are not yet publi
 
 ### Other topics
 
-- The README now shows three live layouts and the editor, highlights full WordPress MCP Adapter support and links to feedback channels.
+- The README now shows three live layouts and the editor, explains optional WordPress MCP Adapter integration and links to feedback channels.
 - Share MCP input schemas and permission checks across gallery tools to keep their behavior consistent.
 - Make the browser test suite safe for parallel runs: unique upload file names, no shared site-wide settings in parallel specs and a separate run for the settings page. This removes the causes of several flaky tests.
 - Add searchable user documentation covering installation, editing, layouts, embedding, permissions, privacy and troubleshooting, with a navigable changelog and genuine demo screenshots of the overview, gallery list and Bubbles frontend.
 - The editor preview accepts height reports only from its sandboxed frame, and preview tokens require the browser's secure random generator.
-- Update the bundled vue-i18n to 11.5.1 for published translation-sanitizer advisories.
 - The changelog lives only in this page; the README links to it and the plugin ZIP ships it as `CHANGELOG.md`.
 - Group dependency update proposals by tool family and run them weekly to keep the number of pull requests small.
 - Layout-setting explanations are available behind **?** help buttons to keep the sidebar shorter.
-- Update npm, Composer and GitHub Actions dependencies in one batch; the item number in image tiles no longer counts as visible text for assistive technology (axe 4.14). TypeScript stays on 5.9 and the admin app's jsdom on 24 until their major upgrades are handled separately.
+- Exclude the item number in image tiles from the accessible name so assistive technology reads the meaningful image label.
 - The Tests workflow can be started manually, for example to refresh the SonarQube Cloud analysis of `main`.
+- Run the release candidate's complete browser suite without retries so a first-attempt failure cannot be hidden by a successful retry.
+
+### Dependencies
+
+- Refresh runtime libraries, development tools and CI actions together, including the bundled vue-i18n security fixes for translation sanitizers. Keep TypeScript on 5.9 and the admin app's jsdom on 24 pending their separate major-version migrations.
 
 ## 0.9.0 — 2026-11-17
 
