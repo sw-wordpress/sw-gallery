@@ -22,7 +22,7 @@
     "@eslint/js": "^10.0.1",
     "@types/node": "^22.20.5",
     "@types/react": "^19.3.0",
-    "@vitest/coverage-v8": "^5.1.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "@wordpress/api-fetch": "^8.1.0",
     "@wordpress/block-editor": "^20.0.0",
     "@wordpress/blocks": "^17.1.0",
