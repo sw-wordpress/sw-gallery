@@ -406,7 +406,7 @@ msgstr "Galerie erstellen"
 #: packages/wordpress/src/Mcp/Ability/CreateGalleryAbility.php:77
 #: packages/wordpress/src/Mcp/Ability/UpdateGalleryAbility.php:65
 #: packages/wordpress/src/Mcp/Ability/UpdateItemAbility.php:74
-#: packages/wordpress/src/Rest/AbstractController.php:125
+#: packages/wordpress/src/Rest/AbstractController.php:136
 #, php-format
 msgid "%s is too large or nested too deeply."
 msgstr "%s ist zu groß oder zu tief verschachtelt."

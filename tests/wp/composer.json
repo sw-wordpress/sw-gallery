@@ -6,11 +6,11 @@
         "sw-gallery/sw-gallery": "*@dev"
     },
     "require-dev": {
-        "johnpbloch/wordpress-core": "^6.8",
+        "johnpbloch/wordpress-core": "^7.2",
         "phpunit/phpunit": "^9.6",
-        "wp-phpunit/wp-phpunit": "^6.8",
-        "yoast/phpunit-polyfills": "^2.0",
-        "wordpress/mcp-adapter": "0.7.2"
+        "wp-phpunit/wp-phpunit": "^7.2",
+        "yoast/phpunit-polyfills": "^4.0",
+        "wordpress/mcp-adapter": "0.7.3"
     },
     "repositories": [
         {

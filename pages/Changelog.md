@@ -33,6 +33,7 @@ Changes by release, newest first. Entries under **Unreleased** are not yet publi
 - The changelog lives only in this page; the README links to it and the plugin ZIP ships it as `CHANGELOG.md`.
 - Group dependency update proposals by tool family and run them weekly to keep the number of pull requests small.
 - Layout-setting explanations are available behind **?** help buttons to keep the sidebar shorter.
+- Update npm, Composer and GitHub Actions dependencies in one batch; the item number in image tiles no longer counts as visible text for assistive technology (axe 4.14). TypeScript stays on 5.9 and the admin app's jsdom on 24 until their major upgrades are handled separately.
 
 ## 0.9.0 — 2026-11-17
 

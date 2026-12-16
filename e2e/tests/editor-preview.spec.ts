@@ -603,8 +603,12 @@ test.describe('editor live preview as administrator', () => {
     const gallery = await newGallery('Axe', 4, 'publish');
     await openPreview(page, gallery);
     const options = { exclude: ['iframe.swg-pvf'] };
+    // The WordPress admin menu toggle is core markup (its aria-label differs from the visible text).
+    const pageOptions = { exclude: [...options.exclude, '#collapse-button'] };
     expect(await seriousViolations(page, '.swg-pvd', options), 'dialog, light').toEqual([]);
-    expect(await seriousViolations(page, 'body', options), 'page and dialog, light').toEqual([]);
+    expect(await seriousViolations(page, 'body', pageOptions), 'page and dialog, light').toEqual(
+      [],
+    );
     await shot(page, 'editor-preview-dialog-light');
     // The theme toggle sits behind the modal: close, switch, reopen.
     await closePreviewDialog(page);
@@ -613,7 +617,7 @@ test.describe('editor live preview as administrator', () => {
     await showPreviewDialog(page);
     await expect(frame(page).locator('.swg-gallery')).toBeVisible();
     expect(await seriousViolations(page, '.swg-pvd', options), 'dialog, dark').toEqual([]);
-    expect(await seriousViolations(page, 'body', options), 'page and dialog, dark').toEqual([]);
+    expect(await seriousViolations(page, 'body', pageOptions), 'page and dialog, dark').toEqual([]);
     const background = await frame(page)
       .locator('body')
       .evaluate((body) => getComputedStyle(body).backgroundColor);
