@@ -26,7 +26,7 @@ Changes by release, newest first. Entries under **Unreleased** are not yet publi
 
 - The README now shows three live layouts and the editor, highlights full WordPress MCP Adapter support and links to feedback channels.
 - Share MCP input schemas and permission checks across gallery tools to keep their behavior consistent.
-- Make the browser test suite safe for parallel runs: unique upload file names, no shared site-wide settings in parallel specs and a separate run for the settings page. This removes the causes of several flaky tests.
+- Make the browser test suite safe for parallel runs: use unique upload names, isolate site-wide settings and recreate gallery fixtures after cleanup when a worker is reused. The conflict test waits for saving to become available again. PR checks run without retries.
 - Add searchable user documentation covering installation, editing, layouts, embedding, permissions, privacy and troubleshooting, with a navigable changelog and genuine demo screenshots of the overview, gallery list and Bubbles frontend.
 - The editor preview accepts height reports only from its sandboxed frame, and preview tokens require the browser's secure random generator.
 - Update the bundled vue-i18n to 11.5.1 for published translation-sanitizer advisories.
