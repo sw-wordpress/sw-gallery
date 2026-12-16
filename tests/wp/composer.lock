@@ -8,7 +8,7 @@
     "packages": [
         {
             "name": "sw-gallery/sw-gallery",
-            "version": "dev-chore/dependabot-combined",
+            "version": "dev-main",
             "dist": {
                 "type": "path",
                 "url": "../..",
