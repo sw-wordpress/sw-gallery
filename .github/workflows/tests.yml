@@ -4,6 +4,8 @@ name: Tests
 # (> 80 %) and the SonarQube Cloud upload. Third-party actions are pinned to full version tags.
 on:
   pull_request: null
+  # Manual run, e.g. to refresh the SonarQube Cloud analysis of main (pull requests only analyse their own branch).
+  workflow_dispatch: null
 
 concurrency:
   group: tests-${{ github.event.pull_request.number || github.ref }}
