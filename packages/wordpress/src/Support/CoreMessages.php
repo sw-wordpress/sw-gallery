@@ -20,7 +20,6 @@ final class CoreMessages {
 	 * @param string $message English message produced by the core.
 	 */
 	public static function translate( string $message ): string {
-		/** @var literal-string $message */
 		// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- runtime lookup of catalog entries declared in catalog().
 		return __( $message, 'sw-gallery' );
 	}
@@ -78,7 +77,6 @@ final class CoreMessages {
 			$pattern = '/^' . str_replace( array( '%d', '%s' ), array( '(\d+)', '(.+)' ), preg_quote( $english, '/' ) ) . '$/u';
 			if ( 1 === preg_match( $pattern, $message, $params ) ) {
 				array_shift( $params );
-				/** @var literal-string $english */
 				// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- runtime lookup of catalog entries declared in catalog().
 				$translated = __( $english, 'sw-gallery' );
 				return array() === $params ? $translated : vsprintf( $translated, $params );

@@ -1,0 +1,28 @@
+<?php
+
+/**
+ * PHPStan-only overrides of WordPress function signatures that newer stubs narrow further than this plugin can prove.
+ *
+ * @package sw-gallery
+ */
+
+/**
+ * Gallery and attachment ids come from typed repositories; the stub's positive-int is not provable at this level.
+ *
+ * @param int    $post_id    Post ID.
+ * @param string $meta_key   Metadata name.
+ * @param mixed  $meta_value Optional. Metadata value.
+ * @return bool
+ */
+function delete_post_meta( $post_id, $meta_key, $meta_value = '' ) {
+}
+
+/**
+ * Runtime lookup of catalog entries (CoreMessages, LayoutPresenter) passes variables; the stub demands literals.
+ *
+ * @param string $text   Text to translate.
+ * @param string $domain Optional. Text domain.
+ * @return string
+ */
+function __( $text, $domain = 'default' ) {
+}

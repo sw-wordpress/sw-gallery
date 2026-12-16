@@ -49,7 +49,6 @@ final class LayoutPresenter {
 	 * @param string $label English label.
 	 */
 	public static function translate_label( string $label ): string {
-		/** @var literal-string $label */
 		// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- runtime lookup of catalog entries declared in label_catalog().
 		return __( $label, 'sw-gallery' );
 	}

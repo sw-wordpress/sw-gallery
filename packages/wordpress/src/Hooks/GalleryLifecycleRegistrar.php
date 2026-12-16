@@ -78,7 +78,6 @@ final class GalleryLifecycleRegistrar implements RegistrarInterface {
 				break;
 			}
 			foreach ( $galleries as $gallery_id ) {
-				/** @var positive-int $gallery_id */
 				delete_post_meta( $gallery_id, '_thumbnail_id', $attachment_id );
 				$affected[ $gallery_id ] = $gallery_id;
 			}
