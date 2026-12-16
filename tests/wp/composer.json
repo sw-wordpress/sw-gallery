@@ -10,7 +10,7 @@
         "phpunit/phpunit": "^9.6",
         "wp-phpunit/wp-phpunit": "^6.8",
         "yoast/phpunit-polyfills": "^2.0",
-        "wordpress/mcp-adapter": "0.7.2"
+        "wordpress/mcp-adapter": "0.7.3"
     },
     "repositories": [
         {
