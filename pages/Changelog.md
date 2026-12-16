@@ -1,40 +1,29 @@
 # Changelog
 
-Changes by release, newest first. Entries under **Unreleased** are not yet published. This file is the project's only changelog and is shipped in the plugin ZIP as `CHANGELOG.md`.
+Changes by release, newest first. This file is the project's only changelog and is shipped in the plugin ZIP as `CHANGELOG.md`.
 
 ## Unreleased
 
 ### Feature
 
-- Set the focal point in image details to keep the subject visible in cropping layouts.
-- Show image titles/captions on hover or focus with four animations; set defaults site-wide or per gallery.
-- Set **Images per page** per gallery, with a shortcode override when needed.
-- Let AI assistants read and edit galleries through the MCP Adapter plugin on WordPress 6.9+, with access off by default and an audit trail for changes. The [MCP guide](ai-assistants.md) covers installing the adapter from WordPress.org and creating a Masonry gallery from the Media Library.
-- MCP integration is optional; the plugin keeps supporting WordPress 6.4+ without it.
-- Choose the MCP access level in Gallery Settings. Additional levels allow permanent removal with a strict JSON boolean confirmation and administration of display settings and diagnostics.
+- **Image presentation:** focal-point cropping, animated hover captions and per-gallery page sizes.
+- **AI assistants:** optional MCP gallery tools with configurable access levels and an audit trail; requires WordPress 6.9+, disabled by default.
 
 ### Bugs
 
-- Respect media visibility in gallery previews and public embeds, including after attachment or parent changes.
-- Bind REST operations to the URL path and save image settings and text changes together.
-- Cache public gallery HTML across requests with WordPress transients. System Status shows the storage backend in a single label.
-- Prevent native WordPress editing, bulk-edit and lifecycle actions from bypassing the gallery service's permission and revision checks.
-- Overview and System Status warn when the database schema is newer than the plugin, and saving gives an actionable error.
-- Enforce gallery passwords when reading or copying galleries through the management interfaces.
+- **Access protection:** consistent media visibility and permission checks across previews, embeds and gallery changes.
+- **Reliable editing:** image settings and text saved together; clearer errors for incompatible database versions.
+- **Safer previews:** stricter frame isolation and secure preview tokens.
 
 ### Other topics
 
-- The README now shows three live layouts and the editor, highlights full WordPress MCP Adapter support and links to feedback channels.
-- Share MCP input schemas and permission checks across gallery tools to keep their behavior consistent.
-- Make the browser test suite safe for parallel runs: use unique upload names, isolate site-wide settings and recreate gallery fixtures after cleanup when a worker is reused. The conflict test waits for saving to become available again. PR checks run without retries.
-- Add searchable user documentation covering installation, editing, layouts, embedding, permissions, privacy and troubleshooting, with a navigable changelog and genuine demo screenshots of the overview, gallery list and Bubbles frontend.
-- The editor preview accepts height reports only from its sandboxed frame, and preview tokens require the browser's secure random generator.
-- Update the bundled vue-i18n to 11.5.1 for published translation-sanitizer advisories.
-- The changelog lives only in this page; the README links to it and the plugin ZIP ships it as `CHANGELOG.md`.
-- Group dependency update proposals by tool family and run them weekly to keep the number of pull requests small.
-- Layout-setting explanations are available behind **?** help buttons to keep the sidebar shorter.
-- Update npm, Composer and GitHub Actions dependencies in one batch; the item number in image tiles no longer counts as visible text for assistive technology (axe 4.14). TypeScript stays on 5.9 and the admin app's jsdom on 24 until their major upgrades are handled separately.
-- The Tests workflow can be started manually, for example to refresh the SonarQube Cloud analysis of `main`.
+- **Faster rendering:** persistent gallery cache with a clear storage-backend indicator.
+- **Easier use:** compact layout help, improved image labels for assistive technology and searchable guides with screenshots.
+- **Release checks:** improved parallel-test isolation and browser acceptance without retries.
+
+### Dependencies
+
+- **Maintenance and security:** updated runtime libraries, development tools and CI actions, including translation-sanitizer fixes.
 
 ## 0.9.0 — 2026-11-17
 
