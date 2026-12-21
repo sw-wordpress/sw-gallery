@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: shivammathur/setup-php@2.40.0
+      - uses: shivammathur/setup-php@2.41.0
         with:
           php-version: '8.2'
           extensions: mbstring, zip, sodium
@@ -79,7 +79,7 @@ jobs:
           --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: shivammathur/setup-php@2.40.0
+      - uses: shivammathur/setup-php@2.41.0
         with:
           php-version: ${{ matrix.php }}
           extensions: mysqli, mbstring, gd, zip, sodium
@@ -114,7 +114,7 @@ jobs:
           --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: shivammathur/setup-php@2.40.0
+      - uses: shivammathur/setup-php@2.41.0
         with:
           php-version: '8.3'
           extensions: mysqli, mbstring, gd, zip, sodium
@@ -178,7 +178,7 @@ jobs:
       - name: Analyze code and import coverage
         if: env.SONAR_TOKEN != ''
         # SonarSource/sonarqube-scan-action pinned by commit (tag v5.x).
-        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079
         with:
           args: >-
             -Dsonar.organization=${{ vars.SONAR_ORGANIZATION || 'sw-wordpress' }}
